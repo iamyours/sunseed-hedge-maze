@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunseed Hedge Maze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="stageWrap">
+    <header id="titleBar">
+      <div>
+        <h1>Sunseed Hedge Maze</h1>
+        <p id="levelName">Garden 1 of 12 · First Sprouts</p>
+      </div>
+      <div id="goalPill">Find the brass key, then reach the fountain gate</div>
+    </header>
+    <div id="canvasFrame">
+      <canvas id="gameCanvas" width="920" height="640" aria-label="Sunseed Hedge Maze game board"></canvas>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="overlay"></div>
+    </div>
+    <footer id="controlsHint">
+      <span><b>WASD / Arrow keys</b> move</span>
+      <span><b>Click a path</b> walk there</span>
+      <span><b>C</b> pollen compass</span>
+      <span><b>X</b> hedge shears</span>
+      <span><b>R</b> restart</span>
+      <span><b>P</b> pause</span>
+    </footer>
+  </section>
+
+  <aside id="sidePanel">
+    <section class="panel" id="runPanel">
+      <h2>Your run</h2>
+      <div class="statGrid">
+        <div class="stat"><span class="statLabel">Time</span><strong id="timeValue">0:00</strong></div>
+        <div class="stat"><span class="statLabel">Steps</span><strong id="stepValue">0</strong></div>
+        <div class="stat"><span class="statLabel">Sunseeds</span><strong id="seedValue">○ ○ ○</strong></div>
+        <div class="stat"><span class="statLabel">Brass key</span><strong id="keyValue">not yet</strong></div>
+      </div>
+      <div id="goalTrack"><div id="goalFill"></div></div>
+      <p id="goalText">Explore the hedge paths. The map fills in as you go.</p>
+      <p id="bestText">Best on this garden: —</p>
+    </section>
+
+    <section class="panel" id="mapPanel">
+      <h2>Explorer map</h2>
+      <canvas id="minimap" width="300" height="210" aria-label="Map that fills in as you explore"></canvas>
+      <p class="panelNote">Visited paths turn gold. The fountain appears once you have seen it.</p>
+    </section>
+
+    <section class="panel" id="toolPanel">
+      <h2>Garden tools</h2>
+      <button id="compassButton" class="toolButton" type="button">
+        <span class="toolIcon">✦</span>
+        <span><b>Pollen compass</b><small>Shows the way to the key or gate</small></span>
+        <strong id="compassCharges">×2</strong>
+      </button>
+      <button id="shearsButton" class="toolButton" type="button">
+        <span class="toolIcon">✂</span>
+        <span><b>Hedge shears</b><small>Cut one hedge wall and change your route</small></span>
+        <strong id="shearsCharges">×1</strong>
+      </button>
+      <p class="panelNote">Thorn patches cost +3 seconds. A wrong turn is never free.</p>
+    </section>
+
+    <section class="panel" id="buttonPanel">
+      <button id="pauseButton" type="button">Pause</button>
+      <button id="restartButton" type="button">Restart garden</button>
+      <button id="soundButton" type="button">Sound: on</button>
+      <button id="helpButton" type="button">How to play</button>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
